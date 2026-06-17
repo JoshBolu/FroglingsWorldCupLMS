@@ -1,0 +1,4 @@
+import mongoose,{Schema,models,model}from'mongoose';export type TournamentStatus='registration'|'active'|'completed';
+export interface TournamentDoc{entryFee:string;prizePool:string;totalPlayers:number;activePlayers:number;currentRound:number;status:TournamentStatus;winners:string[];createdAt:Date;updatedAt:Date}
+const TournamentSchema=new Schema<TournamentDoc>({entryFee:{type:String,required:true},prizePool:{type:String,default:'0'},totalPlayers:{type:Number,default:0},activePlayers:{type:Number,default:0},currentRound:{type:Number,default:0},status:{type:String,enum:['registration','active','completed'],default:'registration'},winners:{type:[String],default:[]}},{timestamps:true});
+export const Tournament=(models.Tournament as mongoose.Model<TournamentDoc>)||model<TournamentDoc>('Tournament',TournamentSchema);

@@ -1,0 +1,2 @@
+'use client';import Link from 'next/link';import { ConnectButton } from '@rainbow-me/rainbowkit';
+export function Nav(){return <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-green-500/20 bg-black/70 p-4 backdrop-blur"><Link href="/" className="font-black text-green-400">🐸 Froglings LMS</Link><div className="hidden gap-4 md:flex"><Link href="/dashboard">Dashboard</Link><Link href="/pick">Pick</Link><Link href="/leaderboard">Leaderboard</Link><Link href="/admin">Admin</Link></div><ConnectButton/></nav>}

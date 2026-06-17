@@ -1,0 +1,2 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;import {Script} from "forge-std/Script.sol";import {LastManStanding} from "../contracts/LastManStanding.sol";contract Deploy is Script{function run()external returns(LastManStanding c){uint256 key=vm.envUint("PRIVATE_KEY");uint256 fee=vm.envUint("ENTRY_FEE_WEI");vm.startBroadcast(key);c=new LastManStanding(fee,msg.sender);vm.stopBroadcast();}}

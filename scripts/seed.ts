@@ -1,0 +1,2 @@
+import { connectDB } from '@/lib/db';import { Tournament } from '@/lib/models/Tournament';import { Round } from '@/lib/models/Round';
+async function main(){await connectDB();await Tournament.deleteMany({});await Round.deleteMany({});await Tournament.create({entryFee:process.env.NEXT_PUBLIC_ENTRY_FEE??'0.01'});await Round.create({roundNumber:1,status:'upcoming'});console.log('Seeded Froglings LMS');process.exit(0)}main().catch(e=>{console.error(e);process.exit(1)});
